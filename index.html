@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizCraft - Create & Take Quizzes</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 QuizCraft</h1>
+            <p>Create amazing quizzes and share them with anyone!</p>
+        </div>
+
+        <div class="content">
+            <!-- Home Section -->
+            <div id="home" class="section active">
+                <div class="nav-buttons">
+                    <button class="btn btn-primary" onclick="showSection('create')">Create Quiz</button>
+                    <button class="btn btn-secondary" onclick="showSection('quizzes')">Browse Quizzes</button>
+                    <button class="btn btn-secondary" onclick="showSection('joinQuiz')">Join by Code</button>
+                </div>
+            </div>
+
+            <!-- Join Quiz Section -->
+            <div id="joinQuiz" class="section">
+                <h2 style="margin-bottom: 20px;">Join Quiz by Code</h2>
+                <div class="form-group">
+                    <label>Enter Quiz Code</label>
+                    <input type="text" id="quizCodeInput" placeholder="e.g., QUIZ123" style="text-transform: uppercase;">
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn btn-primary" onclick="joinByCode()">Join Quiz</button>
+                    <button class="btn btn-secondary" onclick="showSection('home')">Back</button>
+                </div>
+            </div>
+
+            <!-- Create Quiz Section -->
+            <div id="create" class="section">
+                <h2 style="margin-bottom: 20px;">Create New Quiz</h2>
+                <div class="form-group">
+                    <label>Quiz Title</label>
+                    <input type="text" id="quizTitle" placeholder="Enter quiz title...">
+                </div>
+                <div class="form-group">
+                    <label>Quiz Description</label>
+                    <textarea id="quizDesc" placeholder="Brief description of your quiz..."></textarea>
+                </div>
+                <div id="questionsContainer"></div>
+                <button class="btn btn-success" onclick="addQuestion()">+ Add Question</button>
+                <div style="margin-top: 20px; display: flex; gap: 10px;">
+                    <button class="btn btn-primary" onclick="saveQuiz()">Save & Share Quiz</button>
+                    <button class="btn btn-secondary" onclick="showSection('home')">Cancel</button>
+                </div>
+            </div>
+
+            <!-- Quiz Saved Section -->
+            <div id="quizSaved" class="section">
+                <h2 style="margin-bottom: 20px;">🎉 Quiz Created Successfully!</h2>
+                <div class="share-box">
+                    <h3>Share this quiz with others:</h3>
+                    <p><strong>Quiz Code:</strong></p>
+                    <div class="quiz-code" id="savedQuizCode"></div>
+                    <p style="margin-top: 20px;"><strong>Direct Link:</strong></p>
+                    <div class="share-link" id="savedQuizLink"></div>
+                    <button class="copy-btn" onclick="copyLink()">📋 Copy Link</button>
+                </div>
+                <button class="btn btn-primary" onclick="showSection('home')" style="margin-top: 20px;">Back to Home</button>
+            </div>
+
+            <!-- Quiz List Section -->
+            <div id="quizzes" class="section">
+                <h2 style="margin-bottom: 20px;">Available Quizzes</h2>
+                <div id="quizList" class="quiz-list"></div>
+                <button class="btn btn-secondary" onclick="showSection('home')" style="margin-top: 20px;">Back</button>
+            </div>
+
+            <!-- Take Quiz Section -->
+            <div id="takeQuiz" class="section">
+                <div class="progress" id="progress"></div>
+                <div class="question-display" id="questionDisplay"></div>
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn btn-primary" onclick="nextQuestion()">Next Question</button>
+                    <button class="btn btn-secondary" onclick="showSection('home')">Exit</button>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div id="results" class="section">
+                <div class="score-display">
+                    <h2 id="scoreText"></h2>
+                    <p id="scoreMessage"></p>
+                    <button class="btn btn-primary" onclick="showSection('home')">Back to Home</button>
+                </div>
+            </div>
+
+            <!-- Loading Section -->
+            <div id="loading" class="section">
+                <div class="loading">
+                    <h2>⏳ Loading...</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
